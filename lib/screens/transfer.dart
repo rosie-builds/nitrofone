@@ -80,7 +80,7 @@ class _TransferScreenState extends State<TransferScreen> {
       appBar: AppBar(
         title: const Text('تحويل رصيد'),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_forward_rounded),
+          icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),

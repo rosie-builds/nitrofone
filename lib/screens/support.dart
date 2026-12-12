@@ -34,7 +34,7 @@ class SupportScreen extends StatelessWidget {
       appBar: AppBar(
         title: const Text('خدمة العملاء'),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_forward_rounded),
+          icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),

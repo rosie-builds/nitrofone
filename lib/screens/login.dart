@@ -134,7 +134,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 const SizedBox(height: 26),
                 NfButton(
                   label: 'التالي',
-                  icon: Icons.arrow_back_rounded,
+                  icon: Icons.arrow_forward_rounded,
                   onTap: _sendCode,
                 ),
               ] else ...[

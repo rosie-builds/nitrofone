@@ -63,7 +63,7 @@ class _TopUpScreenState extends State<TopUpScreen> {
       appBar: AppBar(
         title: const Text('شحن الرصيد'),
         leading: IconButton(
-          icon: const Icon(Icons.arrow_forward_rounded),
+          icon: const Icon(Icons.arrow_back_rounded),
           onPressed: () => Navigator.of(context).pop(),
         ),
       ),
