@@ -1,0 +1,15 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  errors:
+    # flutter/material.dart is deprecated in favor of the material_ui package in
+    # this SDK; the app stays on the long-standing import until that migration.
+    deprecated_member_use: ignore
+  exclude:
+    - build/**
+    - android/**
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    prefer_single_quotes: true
