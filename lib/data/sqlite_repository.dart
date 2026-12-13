@@ -143,10 +143,7 @@ class SqliteRepository implements NitroRepository {
     return Subscriber.fromMap(rows.first);
   }
 
-  Future<Subscriber> _updateSubscriber({
-    double? balance,
-    int? points,
-  }) async {
+  Future<Subscriber> _updateSubscriber({double? balance, int? points}) async {
     final values = <String, Object?>{};
     if (balance != null) values['balance'] = balance;
     if (points != null) values['points'] = points;
@@ -156,9 +153,11 @@ class SqliteRepository implements NitroRepository {
     return _readSubscriber();
   }
 
-  Future<void> _logTransaction(Transaction tx) =>
-      _db.insert('transactions', tx.toMap(),
-          conflictAlgorithm: ConflictAlgorithm.replace);
+  Future<void> _logTransaction(Transaction tx) => _db.insert(
+    'transactions',
+    tx.toMap(),
+    conflictAlgorithm: ConflictAlgorithm.replace,
+  );
 
   String _newId(String prefix) =>
       '$prefix-${DateTime.now().microsecondsSinceEpoch}';
@@ -192,8 +191,11 @@ class SqliteRepository implements NitroRepository {
 
   @override
   Future<List<Transaction>> transactions() async {
-    final rows =
-        await _db.query('transactions', orderBy: 'date DESC', limit: 40);
+    final rows = await _db.query(
+      'transactions',
+      orderBy: 'date DESC',
+      limit: 40,
+    );
     return rows.map(Transaction.fromMap).toList();
   }
 
@@ -226,25 +228,24 @@ class SqliteRepository implements NitroRepository {
     if (bundle.sms > 0) {
       quotas.add('sms|رسايل|رسالة|${bundle.sms}.0|${bundle.sms}.0');
     }
-    await _db.insert(
-      'active_bundles',
-      {
-        'id': _newId('ab'),
-        'name': bundle.name,
-        'expires_at':
-            _now.add(Duration(days: bundle.days)).millisecondsSinceEpoch,
-        'quotas': quotas.join(';'),
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
+    await _db.insert('active_bundles', {
+      'id': _newId('ab'),
+      'name': bundle.name,
+      'expires_at': _now
+          .add(Duration(days: bundle.days))
+          .millisecondsSinceEpoch,
+      'quotas': quotas.join(';'),
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
+    await _logTransaction(
+      Transaction(
+        id: _newId('t'),
+        title: 'اشتراك ${bundle.name}',
+        subtitle: 'باقة',
+        amount: -bundle.price,
+        date: _now,
+        type: TxType.bundle,
+      ),
     );
-    await _logTransaction(Transaction(
-      id: _newId('t'),
-      title: 'اشتراك ${bundle.name}',
-      subtitle: 'باقة',
-      amount: -bundle.price,
-      date: _now,
-      type: TxType.bundle,
-    ));
     return _readSubscriber();
   }
 
@@ -252,14 +253,16 @@ class SqliteRepository implements NitroRepository {
   Future<Subscriber> topUp(double amount, String method) async {
     final current = await _readSubscriber();
     await _updateSubscriber(balance: current.balance + amount);
-    await _logTransaction(Transaction(
-      id: _newId('t'),
-      title: 'شحن رصيد',
-      subtitle: method,
-      amount: amount,
-      date: _now,
-      type: TxType.topup,
-    ));
+    await _logTransaction(
+      Transaction(
+        id: _newId('t'),
+        title: 'شحن رصيد',
+        subtitle: method,
+        amount: amount,
+        date: _now,
+        type: TxType.topup,
+      ),
+    );
     return _readSubscriber();
   }
 
@@ -270,14 +273,16 @@ class SqliteRepository implements NitroRepository {
       throw StateError('الرصيد لا يكفي للتحويل');
     }
     await _updateSubscriber(balance: current.balance - amount);
-    await _logTransaction(Transaction(
-      id: _newId('t'),
-      title: 'تحويل إلى $msisdn',
-      subtitle: 'تحويل رصيد',
-      amount: -amount,
-      date: _now,
-      type: TxType.transferOut,
-    ));
+    await _logTransaction(
+      Transaction(
+        id: _newId('t'),
+        title: 'تحويل إلى $msisdn',
+        subtitle: 'تحويل رصيد',
+        amount: -amount,
+        date: _now,
+        type: TxType.transferOut,
+      ),
+    );
     return _readSubscriber();
   }
 
@@ -287,24 +292,34 @@ class SqliteRepository implements NitroRepository {
     if (rows.isEmpty) throw StateError('الفاتورة غير موجودة');
     final bill = Bill.fromMap(rows.first);
     final paid = bill.copyWith(paid: true, paidAt: _now);
-    await _db.update('bills', paid.toMap(), where: 'id = ?', whereArgs: [billId]);
+    await _db.update(
+      'bills',
+      paid.toMap(),
+      where: 'id = ?',
+      whereArgs: [billId],
+    );
     final current = await _readSubscriber();
     await _updateSubscriber(balance: current.balance - bill.amount);
-    await _logTransaction(Transaction(
-      id: _newId('t'),
-      title: 'سداد فاتورة ${bill.period}',
-      subtitle: 'فاتورة',
-      amount: -bill.amount,
-      date: _now,
-      type: TxType.bill,
-    ));
+    await _logTransaction(
+      Transaction(
+        id: _newId('t'),
+        title: 'سداد فاتورة ${bill.period}',
+        subtitle: 'فاتورة',
+        amount: -bill.amount,
+        date: _now,
+        type: TxType.bill,
+      ),
+    );
     return paid;
   }
 
   @override
   Future<Offer> redeemOffer(String offerId) async {
-    final rows =
-        await _db.query('offers', where: 'id = ?', whereArgs: [offerId]);
+    final rows = await _db.query(
+      'offers',
+      where: 'id = ?',
+      whereArgs: [offerId],
+    );
     if (rows.isEmpty) throw StateError('العرض غير موجود');
     final offer = Offer.fromMap(rows.first);
     final current = await _readSubscriber();
@@ -312,18 +327,24 @@ class SqliteRepository implements NitroRepository {
       throw StateError('نقاط نيترو لا تكفي');
     }
     final redeemed = offer.copyWith(redeemed: true);
-    await _db.update('offers', redeemed.toMap(),
-        where: 'id = ?', whereArgs: [offerId]);
+    await _db.update(
+      'offers',
+      redeemed.toMap(),
+      where: 'id = ?',
+      whereArgs: [offerId],
+    );
     if (offer.points > 0) {
       await _updateSubscriber(points: current.points - offer.points);
-      await _logTransaction(Transaction(
-        id: _newId('t'),
-        title: 'استبدال نقاط: ${offer.title}',
-        subtitle: 'نقاط نيترو',
-        amount: 0,
-        date: _now,
-        type: TxType.offer,
-      ));
+      await _logTransaction(
+        Transaction(
+          id: _newId('t'),
+          title: 'استبدال نقاط: ${offer.title}',
+          subtitle: 'نقاط نيترو',
+          amount: 0,
+          date: _now,
+          type: TxType.offer,
+        ),
+      );
     }
     return redeemed;
   }
@@ -350,8 +371,12 @@ class SqliteRepository implements NitroRepository {
         expiresAt: bundle.expiresAt,
         quotas: quotas,
       );
-      await _db.update('active_bundles', updated.toMap(),
-          where: 'id = ?', whereArgs: [bundle.id]);
+      await _db.update(
+        'active_bundles',
+        updated.toMap(),
+        where: 'id = ?',
+        whereArgs: [bundle.id],
+      );
       break;
     }
     return _readSubscriber();

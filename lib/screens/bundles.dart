@@ -58,7 +58,7 @@ class _BundlesScreenState extends State<BundlesScreen> {
                 height: 40,
                 child: ListView(
                   scrollDirection: Axis.horizontal,
-                  padding: const EdgeInsets.symmetric(horizontal: 18),
+                  padding: const EdgeInsetsDirectional.only(start: 20, end: 20),
                   children: [
                     _FilterChip(
                       label: 'الكل',
@@ -125,7 +125,7 @@ class _FilterChip extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(left: 8),
+      padding: const EdgeInsetsDirectional.only(start: 8),
       child: Material(
         color: Colors.transparent,
         child: InkWell(
@@ -239,26 +239,34 @@ class _BundleCard extends StatelessWidget {
             runSpacing: 8,
             children: [
               if (bundle.dataMb > 0)
-                TagPill(dataLabel(bundle.dataMb.toDouble()),
-                    color: Nf.blue, icon: Icons.wifi_rounded),
+                TagPill(
+                  dataLabel(bundle.dataMb.toDouble()),
+                  color: Nf.blue,
+                  icon: Icons.wifi_rounded,
+                ),
               if (bundle.minutes > 0)
-                TagPill('${bundle.minutes} دقيقة',
-                    color: Nf.primary, icon: Icons.call_rounded),
+                TagPill(
+                  '${bundle.minutes} دقيقة',
+                  color: Nf.primary,
+                  icon: Icons.call_rounded,
+                ),
               if (bundle.sms > 0)
-                TagPill('${bundle.sms} رسالة',
-                    color: Nf.violet, icon: Icons.sms_rounded),
-              TagPill('${bundle.days} يوم',
-                  color: Nf.muted, icon: Icons.schedule_rounded),
+                TagPill(
+                  '${bundle.sms} رسالة',
+                  color: Nf.violet,
+                  icon: Icons.sms_rounded,
+                ),
+              TagPill(
+                '${bundle.days} يوم',
+                color: Nf.muted,
+                icon: Icons.schedule_rounded,
+              ),
             ],
           ),
           const SizedBox(height: 16),
           SizedBox(
             height: 44,
-            child: NfButton(
-              label: 'اشترك',
-              height: 44,
-              onTap: onSubscribe,
-            ),
+            child: NfButton(label: 'اشترك', height: 44, onTap: onSubscribe),
           ),
         ],
       ),
@@ -338,25 +346,25 @@ class _SubscribeSheet extends StatelessWidget {
   }
 
   Widget _row(String label, String value) => Row(
-        children: [
-          Text(
-            label,
-            style: const TextStyle(
-              fontFamily: Nf.font,
-              fontSize: 12.5,
-              color: Nf.muted,
-            ),
-          ),
-          const Spacer(),
-          Text(
-            value,
-            style: const TextStyle(
-              fontFamily: Nf.font,
-              fontSize: 13,
-              fontWeight: FontWeight.w600,
-              color: Nf.text,
-            ),
-          ),
-        ],
-      );
+    children: [
+      Text(
+        label,
+        style: const TextStyle(
+          fontFamily: Nf.font,
+          fontSize: 12.5,
+          color: Nf.muted,
+        ),
+      ),
+      const Spacer(),
+      Text(
+        value,
+        style: const TextStyle(
+          fontFamily: Nf.font,
+          fontSize: 13,
+          fontWeight: FontWeight.w600,
+          color: Nf.text,
+        ),
+      ),
+    ],
+  );
 }

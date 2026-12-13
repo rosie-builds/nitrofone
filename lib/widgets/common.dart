@@ -12,7 +12,7 @@ class NfCard extends StatelessWidget {
     this.onTap,
     this.gradient,
     this.color,
-    this.radius = 20,
+    this.radius = 18,
     this.border = true,
   });
 
@@ -33,6 +33,7 @@ class NfCard extends StatelessWidget {
         gradient: gradient,
         borderRadius: BorderRadius.circular(radius),
         border: border ? Border.all(color: Nf.stroke) : null,
+        boxShadow: gradient == null ? Nf.shadow : Nf.shadowStrong,
       ),
       child: child,
     );
@@ -104,7 +105,10 @@ class TagPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: EdgeInsets.symmetric(horizontal: dense ? 8 : 10, vertical: dense ? 3 : 5),
+      padding: EdgeInsets.symmetric(
+        horizontal: dense ? 8 : 10,
+        vertical: dense ? 3 : 5,
+      ),
       decoration: BoxDecoration(
         color: color.withValues(alpha: 0.14),
         borderRadius: BorderRadius.circular(999),
@@ -183,7 +187,7 @@ class NfButton extends StatelessWidget {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   if (icon != null) ...[
-                    Icon(icon, size: 18, color: const Color(0xFF04231A)),
+                    Icon(icon, size: 18, color: Colors.white),
                     const SizedBox(width: 8),
                   ],
                   Text(
@@ -192,7 +196,7 @@ class NfButton extends StatelessWidget {
                       fontFamily: Nf.font,
                       fontSize: 15,
                       fontWeight: FontWeight.w700,
-                      color: Color(0xFF04231A),
+                      color: Colors.white,
                     ),
                   ),
                 ],
@@ -444,15 +448,17 @@ class NfBarChart extends StatelessWidget {
                         begin: Alignment.bottomCenter,
                         end: Alignment.topCenter,
                         colors: isLast
-                            ? [color, color.withValues(alpha: 0.45)]
+                            ? [color, color.withValues(alpha: 0.55)]
                             : [
-                                Nf.surfaceAlt,
-                                Nf.surfaceAlt.withValues(alpha: 0.6),
+                                const Color(0xFFE7EBF0),
+                                const Color(0xFFEFF2F6),
                               ],
                       ),
                       borderRadius: BorderRadius.circular(10),
                       border: Border.all(
-                        color: isLast ? color.withValues(alpha: 0.6) : Nf.stroke,
+                        color: isLast
+                            ? color.withValues(alpha: 0.5)
+                            : const Color(0xFFE1E6ED),
                       ),
                     ),
                   ),
@@ -490,7 +496,7 @@ class NfAvatar extends StatelessWidget {
       width: size,
       height: size,
       decoration: const BoxDecoration(
-        gradient: Nf.blueGrad,
+        gradient: Nf.hero,
         shape: BoxShape.circle,
       ),
       child: Center(
@@ -527,4 +533,45 @@ void showNfSnack(BuildContext context, String message, {bool error = false}) {
         duration: const Duration(seconds: 3),
       ),
     );
+}
+
+/// سويتش مخصص — تحكم كامل في الشكل بدل سويتش Material.
+class NfSwitch extends StatelessWidget {
+  const NfSwitch({super.key, required this.value, required this.onChanged});
+
+  final bool value;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTap: () => onChanged(!value),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 180),
+        width: 46,
+        height: 28,
+        padding: const EdgeInsets.all(3),
+        alignment: value ? Alignment.centerLeft : Alignment.centerRight,
+        decoration: BoxDecoration(
+          color: value ? Nf.primary : const Color(0xFFD3D8E0),
+          borderRadius: BorderRadius.circular(999),
+        ),
+        child: Container(
+          width: 22,
+          height: 22,
+          decoration: BoxDecoration(
+            color: Colors.white,
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withValues(alpha: 0.18),
+                blurRadius: 4,
+                offset: const Offset(0, 1),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
 }

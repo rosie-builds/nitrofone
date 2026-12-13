@@ -4,8 +4,8 @@ import '../state/app_state.dart';
 import '../theme.dart';
 import 'bundles.dart';
 import 'home.dart';
-import 'offers.dart';
 import 'profile.dart';
+import 'topup.dart';
 import 'usage.dart';
 
 class ShellScreen extends StatefulWidget {
@@ -24,99 +24,124 @@ class _ShellScreenState extends State<ShellScreen> {
   @override
   Widget build(BuildContext context) {
     final pages = [
-      HomeScreen(state: widget.state, onOpenTab: (i) => setState(() => _index = i)),
+      HomeScreen(
+        state: widget.state,
+        onOpenTab: (i) => setState(() => _index = i),
+      ),
       BundlesScreen(state: widget.state),
       UsageScreen(state: widget.state),
-      OffersScreen(state: widget.state),
       ProfileScreen(state: widget.state),
     ];
     return Scaffold(
-      extendBody: true,
       body: IndexedStack(index: _index, children: pages),
       bottomNavigationBar: _NfNavBar(
         index: _index,
         onChanged: (i) => setState(() => _index = i),
+        onCentre: () => Navigator.of(context).push(
+          MaterialPageRoute(builder: (_) => TopUpScreen(state: widget.state)),
+        ),
       ),
     );
   }
 }
 
 class _NfNavBar extends StatelessWidget {
-  const _NfNavBar({required this.index, required this.onChanged});
+  const _NfNavBar({
+    required this.index,
+    required this.onChanged,
+    required this.onCentre,
+  });
 
   final int index;
   final ValueChanged<int> onChanged;
-
-  static const _items = [
-    (Icons.home_rounded, 'الرئيسية'),
-    (Icons.grid_view_rounded, 'الباقات'),
-    (Icons.insights_rounded, 'الاستهلاك'),
-    (Icons.local_offer_rounded, 'العروض'),
-    (Icons.person_rounded, 'حسابي'),
-  ];
+  final VoidCallback onCentre;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      margin: const EdgeInsets.fromLTRB(14, 0, 14, 14),
-      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 8),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: Nf.surface,
-        borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: Nf.stroke),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.35),
-            blurRadius: 24,
-            offset: const Offset(0, 10),
-          ),
-        ],
+        border: Border(top: BorderSide(color: Nf.stroke)),
       ),
-      child: Row(
-        children: List.generate(_items.length, (i) {
-          final selected = i == index;
-          final item = _items[i];
-          return Expanded(
-            child: Material(
-              color: Colors.transparent,
-              child: InkWell(
-                borderRadius: BorderRadius.circular(16),
-                onTap: () => onChanged(i),
-                child: AnimatedContainer(
-                  duration: const Duration(milliseconds: 220),
-                  padding: const EdgeInsets.symmetric(vertical: 8),
-                  decoration: BoxDecoration(
-                    color: selected
-                        ? Nf.primary.withValues(alpha: 0.12)
-                        : Colors.transparent,
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Icon(
-                        item.$1,
-                        size: 22,
-                        color: selected ? Nf.primary : Nf.muted,
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 74,
+          child: Stack(
+            clipBehavior: Clip.none,
+            children: [
+              Row(
+                children: [
+                  _item(0, Icons.home_rounded, 'الرئيسية'),
+                  _item(1, Icons.grid_view_rounded, 'الباقات'),
+                  const Spacer(),
+                  _item(2, Icons.insights_rounded, 'الاستهلاك'),
+                  _item(3, Icons.person_rounded, 'حسابي'),
+                ],
+              ),
+              Positioned(
+                top: -22,
+                left: 0,
+                right: 0,
+                child: Center(
+                  child: GestureDetector(
+                    onTap: onCentre,
+                    child: Container(
+                      width: 58,
+                      height: 58,
+                      decoration: BoxDecoration(
+                        gradient: Nf.hero,
+                        shape: BoxShape.circle,
+                        border: Border.all(color: Nf.surface, width: 4),
+                        boxShadow: [
+                          BoxShadow(
+                            color: Nf.primary.withValues(alpha: 0.35),
+                            blurRadius: 16,
+                            offset: const Offset(0, 6),
+                          ),
+                        ],
                       ),
-                      const SizedBox(height: 4),
-                      Text(
-                        item.$2,
-                        style: TextStyle(
-                          fontFamily: Nf.font,
-                          fontSize: 10.5,
-                          fontWeight:
-                              selected ? FontWeight.w700 : FontWeight.w500,
-                          color: selected ? Nf.primary : Nf.muted,
-                        ),
+                      child: const Icon(
+                        Icons.bolt_rounded,
+                        color: Colors.white,
+                        size: 26,
                       ),
-                    ],
+                    ),
                   ),
                 ),
               ),
-            ),
-          );
-        }),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _item(int i, IconData icon, String label) {
+    final active = i == index;
+    final color = active ? Nf.primary : Nf.muted;
+    return Expanded(
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: () => onChanged(i),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(icon, size: 22, color: color),
+              const SizedBox(height: 3),
+              Text(
+                label,
+                style: TextStyle(
+                  fontFamily: Nf.font,
+                  fontSize: 10.5,
+                  fontWeight: active ? FontWeight.w700 : FontWeight.w500,
+                  color: color,
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

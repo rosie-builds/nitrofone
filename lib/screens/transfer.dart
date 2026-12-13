@@ -46,10 +46,8 @@ class _TransferScreenState extends State<TransferScreen> {
     }
     final ok = await showModalBottomSheet<bool>(
       context: context,
-      builder: (context) => _ConfirmTransfer(
-        number: _formattedNumber,
-        amount: amount,
-      ),
+      builder: (context) =>
+          _ConfirmTransfer(number: _formattedNumber, amount: amount),
     );
     if (ok != true || !mounted) return;
     setState(() => _busy = true);
@@ -58,10 +56,8 @@ class _TransferScreenState extends State<TransferScreen> {
       if (!mounted) return;
       await showModalBottomSheet<void>(
         context: context,
-        builder: (context) => _TransferSuccess(
-          number: _formattedNumber,
-          amount: amount,
-        ),
+        builder: (context) =>
+            _TransferSuccess(number: _formattedNumber, amount: amount),
       );
       if (!mounted) return;
       Navigator.of(context).pop();
@@ -91,8 +87,11 @@ class _TransferScreenState extends State<TransferScreen> {
             color: Nf.surfaceAlt,
             child: Row(
               children: [
-                const Icon(Icons.account_balance_wallet_rounded,
-                    color: Nf.blue, size: 20),
+                const Icon(
+                  Icons.account_balance_wallet_rounded,
+                  color: Nf.blue,
+                  size: 20,
+                ),
                 const SizedBox(width: 10),
                 const Text(
                   'المتاح للتحويل',
@@ -131,8 +130,11 @@ class _TransferScreenState extends State<TransferScreen> {
             ),
             decoration: const InputDecoration(
               hintText: '01xxxxxxxxx',
-              prefixIcon: Icon(Icons.person_outline_rounded,
-                  color: Nf.muted, size: 20),
+              prefixIcon: Icon(
+                Icons.person_outline_rounded,
+                color: Nf.muted,
+                size: 20,
+              ),
             ),
           ),
           const SectionTitle('المبلغ'),
@@ -218,8 +220,11 @@ class _ConfirmTransfer extends StatelessWidget {
               color: Nf.blue.withValues(alpha: 0.14),
               shape: BoxShape.circle,
             ),
-            child: const Icon(Icons.swap_horiz_rounded,
-                color: Nf.blue, size: 30),
+            child: const Icon(
+              Icons.swap_horiz_rounded,
+              color: Nf.blue,
+              size: 30,
+            ),
           ),
           const SizedBox(height: 16),
           Text(
@@ -308,10 +313,7 @@ class _TransferSuccess extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          NfButton(
-            label: 'تمام',
-            onTap: () => Navigator.of(context).pop(),
-          ),
+          NfButton(label: 'تمام', onTap: () => Navigator.of(context).pop()),
         ],
       ),
     );

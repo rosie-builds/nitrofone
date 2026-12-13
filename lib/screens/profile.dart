@@ -218,8 +218,11 @@ class _LineTile extends StatelessWidget {
               color: (active ? Nf.primary : Nf.muted).withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: Icon(Icons.sim_card_rounded,
-                size: 18, color: active ? Nf.primary : Nf.muted),
+            child: Icon(
+              Icons.sim_card_rounded,
+              size: 18,
+              color: active ? Nf.primary : Nf.muted,
+            ),
           ),
           const SizedBox(width: 12),
           Column(
@@ -286,11 +289,7 @@ class _SwitchTile extends StatelessWidget {
               ),
             ),
           ),
-          Switch(
-            value: value,
-            onChanged: onChanged,
-            activeThumbColor: Nf.primary,
-          ),
+          NfSwitch(value: value, onChanged: onChanged),
         ],
       ),
     );
@@ -330,8 +329,11 @@ class _LinkTile extends StatelessWidget {
                   ),
                 ),
               ),
-              const Icon(Icons.chevron_left_rounded,
-                  size: 13, color: Nf.muted),
+              const Icon(
+                Icons.chevron_right_rounded,
+                size: 13,
+                color: Nf.muted,
+              ),
             ],
           ),
         ),

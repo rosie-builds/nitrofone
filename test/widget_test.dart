@@ -28,9 +28,9 @@ void main() {
     await tester.pumpWidget(harness(HomeScreen(state: state, onOpenTab: (_) {})));
     await tester.pumpAndSettle();
 
-    expect(find.text('رصيدك الحالي'), findsOneWidget);
-    expect(find.text('245.50'), findsOneWidget);
-    expect(find.text('باقاتك النشطة'), findsOneWidget);
+    expect(find.text('نيتروفون'), findsWidgets);
+    expect(find.text('اشحن رصيدك دلوقتي'), findsOneWidget);
+    expect(find.textContaining('245.50'), findsWidgets);
     expect(find.text('باقة نيترو ميكس 40'), findsOneWidget);
     await tester.scrollUntilVisible(find.text('آخر العمليات'), 300,
         scrollable: find.byType(Scrollable).first);
@@ -156,12 +156,50 @@ void main() {
     expect(find.text('كود التحقق'), findsWidgets);
   });
 
+
+  testWidgets('آخر صف في شبكة الرئيسية بيظهر كامل فوق الشريط السفلي', (tester) async {
+    usePhone(tester);
+    await tester.pumpWidget(harness(ShellScreen(state: state)));
+    await tester.pumpAndSettle();
+
+    final scrollable = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(find.text('عروض حصرية'), 300,
+        scrollable: scrollable);
+    await tester.drag(scrollable, const Offset(0, -400));
+    await tester.pumpAndSettle();
+
+    expect(find.text('عروض حصرية'), findsOneWidget);
+    expect(find.text('المحفظة'), findsOneWidget);
+
+    // الزر البارز في النص مش فوق آخر صف: الكارت لازم يكون فوق الشريط السفلي.
+    final promo = tester.getRect(find.text('عروض حصرية'));
+    final nav = tester.getRect(find.text('الرئيسية'));
+    expect(promo.bottom, lessThan(nav.top + 10));
+  });
+
+  testWidgets('العروض بتفتح من مربع البرومو في الرئيسية بضغطة واحدة', (tester) async {
+    usePhone(tester);
+    await tester.pumpWidget(harness(ShellScreen(state: state)));
+    await tester.pumpAndSettle();
+
+    final scrollable = find.byType(Scrollable).first;
+    await tester.scrollUntilVisible(find.text('عروض حصرية'), 300,
+        scrollable: scrollable);
+    await tester.drag(scrollable, const Offset(0, -300));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('عروض حصرية'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('نقاط نيترو'), findsOneWidget);
+    expect(find.text('عروض متاحة'), findsOneWidget);
+  });
+
   testWidgets('الشل بيتنقل بين التبويبات', (tester) async {
     usePhone(tester);
     await tester.pumpWidget(harness(ShellScreen(state: state)));
     await tester.pumpAndSettle();
 
-    expect(find.text('رصيدك الحالي'), findsOneWidget);
+    expect(find.text('اشحن رصيدك دلوقتي'), findsOneWidget);
     await tester.tap(find.text('حسابي'));
     await tester.pumpAndSettle();
     expect(find.text('خطوطي'), findsOneWidget);

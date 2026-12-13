@@ -31,34 +31,37 @@ class _UsageScreenState extends State<UsageScreen> {
 
         final (total, remaining, unit, color) = switch (_tab) {
           _UsageTab.data => (
-              _sum(quotas, 'data', 'ميجا'),
-              _left(quotas, 'data'),
-              'ميجا',
-              Nf.blue,
-            ),
+            _sum(quotas, 'data', 'ميجا'),
+            _left(quotas, 'data'),
+            'ميجا',
+            Nf.primary,
+          ),
           _UsageTab.minutes => (
-              _sum(quotas, 'minutes', 'دقيقة'),
-              _left(quotas, 'minutes'),
-              'دقيقة',
-              Nf.primary,
-            ),
+            _sum(quotas, 'minutes', 'دقيقة'),
+            _left(quotas, 'minutes'),
+            'دقيقة',
+            Nf.blue,
+          ),
           _UsageTab.sms => (
-              _sum(quotas, 'sms', 'رسالة'),
-              _left(quotas, 'sms'),
-              'رسالة',
-              Nf.violet,
-            ),
+            _sum(quotas, 'sms', 'رسالة'),
+            _left(quotas, 'sms'),
+            'رسالة',
+            Nf.violet,
+          ),
         };
 
         final values = days
-            .map((d) => switch (_tab) {
-                  _UsageTab.data => d.dataMb,
-                  _UsageTab.minutes => d.minutes.toDouble(),
-                  _UsageTab.sms => d.sms.toDouble(),
-                })
+            .map(
+              (d) => switch (_tab) {
+                _UsageTab.data => d.dataMb,
+                _UsageTab.minutes => d.minutes.toDouble(),
+                _UsageTab.sms => d.sms.toDouble(),
+              },
+            )
             .toList(growable: false);
+        const shortDays = ['اثن', 'ثلا', 'أرب', 'خمي', 'جمع', 'سبت', 'أحد'];
         final labels = days
-            .map((d) => kArabicWeekdays[d.day.weekday - 1].substring(0, 3))
+            .map((d) => shortDays[d.day.weekday - 1])
             .toList(growable: false);
         final total7 = values.fold(0.0, (a, b) => a + b);
 
@@ -88,8 +91,7 @@ class _UsageScreenState extends State<UsageScreen> {
               const SizedBox(height: 18),
               _Segmented(
                 index: _tab.index,
-                onChanged: (i) =>
-                    setState(() => _tab = _UsageTab.values[i]),
+                onChanged: (i) => setState(() => _tab = _UsageTab.values[i]),
               ),
               const SizedBox(height: 18),
               NfCard(
@@ -159,11 +161,7 @@ class _UsageScreenState extends State<UsageScreen> {
                 padding: const EdgeInsets.fromLTRB(14, 18, 14, 14),
                 child: Column(
                   children: [
-                    NfBarChart(
-                      values: values,
-                      labels: labels,
-                      color: color,
-                    ),
+                    NfBarChart(values: values, labels: labels, color: color),
                     const SizedBox(height: 14),
                     const Divider(),
                     const SizedBox(height: 12),
@@ -184,9 +182,11 @@ class _UsageScreenState extends State<UsageScreen> {
                         _MiniStat(
                           label: 'أعلى يوم',
                           value: unit == 'ميجا'
-                              ? dataLabel(values.isEmpty
-                                  ? 0
-                                  : values.reduce((a, b) => a > b ? a : b))
+                              ? dataLabel(
+                                  values.isEmpty
+                                      ? 0
+                                      : values.reduce((a, b) => a > b ? a : b),
+                                )
                               : '${values.isEmpty ? 0 : values.reduce((a, b) => a > b ? a : b).toStringAsFixed(0)} $unit',
                         ),
                       ],
@@ -213,9 +213,8 @@ class _UsageScreenState extends State<UsageScreen> {
     );
   }
 
-  double _sum(List<Quota> quotas, String key, String unit) => quotas
-      .where((q) => q.key == key)
-      .fold(0.0, (sum, q) => sum + q.total);
+  double _sum(List<Quota> quotas, String key, String unit) =>
+      quotas.where((q) => q.key == key).fold(0.0, (sum, q) => sum + q.total);
 
   double _left(List<Quota> quotas, String key) => quotas
       .where((q) => q.key == key)
@@ -239,6 +238,7 @@ class _Segmented extends StatelessWidget {
         color: Nf.surface,
         borderRadius: BorderRadius.circular(14),
         border: Border.all(color: Nf.stroke),
+        boxShadow: Nf.shadow,
       ),
       child: Row(
         children: List.generate(_labels.length, (i) {
@@ -252,10 +252,11 @@ class _Segmented extends StatelessWidget {
                 child: AnimatedContainer(
                   duration: const Duration(milliseconds: 180),
                   decoration: BoxDecoration(
-                    color: selected ? Nf.surfaceAlt : Colors.transparent,
+                    color: selected ? Nf.tint : Colors.transparent,
                     borderRadius: BorderRadius.circular(11),
                     border: Border.all(
-                      color: selected ? Nf.primary.withValues(alpha: 0.4)
+                      color: selected
+                          ? Nf.primary.withValues(alpha: 0.4)
                           : Colors.transparent,
                     ),
                   ),

@@ -28,10 +28,9 @@ class BillsScreen extends StatelessWidget {
           return ListView(
             padding: const EdgeInsets.fromLTRB(20, 8, 20, 30),
             children: [
-              if (bill != null) _CurrentBillCard(
-                bill: bill,
-                onPay: () => _pay(context, bill),
-              ) else
+              if (bill != null)
+                _CurrentBillCard(bill: bill, onPay: () => _pay(context, bill))
+              else
                 const NfCard(
                   child: Row(
                     children: [
@@ -58,7 +57,9 @@ class BillsScreen extends StatelessWidget {
                     for (final tx in state.transactions.take(6))
                       Padding(
                         padding: const EdgeInsets.symmetric(
-                            horizontal: 12, vertical: 9),
+                          horizontal: 12,
+                          vertical: 9,
+                        ),
                         child: Row(
                           children: [
                             Text(
@@ -259,8 +260,11 @@ class _HistoryTile extends StatelessWidget {
               color: Nf.primary.withValues(alpha: 0.12),
               borderRadius: BorderRadius.circular(12),
             ),
-            child: const Icon(Icons.receipt_long_rounded,
-                size: 17, color: Nf.primary),
+            child: const Icon(
+              Icons.receipt_long_rounded,
+              size: 17,
+              color: Nf.primary,
+            ),
           ),
           const SizedBox(width: 12),
           Column(
@@ -277,7 +281,9 @@ class _HistoryTile extends StatelessWidget {
               ),
               const SizedBox(height: 2),
               Text(
-                bill.paidAt == null ? 'مسددة' : 'مسددة في ${fmtShortDate(bill.paidAt!)}',
+                bill.paidAt == null
+                    ? 'مسددة'
+                    : 'مسددة في ${fmtShortDate(bill.paidAt!)}',
                 style: const TextStyle(
                   fontFamily: Nf.font,
                   fontSize: 11,

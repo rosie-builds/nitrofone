@@ -1,44 +1,54 @@
 import 'package:flutter/material.dart';
 
-/// هوية نيتروفون البصرية.
+/// هوية نيتروفون البصرية: كانفس فاتح، أكسنت أخضر واحد، كروت بيضاء بظل ناعم.
 class Nf {
-  static const Color bg = Color(0xFF070B14);
-  static const Color surface = Color(0xFF101728);
-  static const Color surfaceAlt = Color(0xFF16203A);
-  static const Color stroke = Color(0xFF1F2B47);
-  static const Color primary = Color(0xFF00E39B);
-  static const Color primaryDeep = Color(0xFF00A874);
-  static const Color blue = Color(0xFF4C8DFF);
-  static const Color violet = Color(0xFF9B7BFF);
-  static const Color amber = Color(0xFFFFC24B);
-  static const Color danger = Color(0xFFFF5C7A);
-  static const Color text = Color(0xFFF2F6FF);
-  static const Color muted = Color(0xFF8A97B4);
+  static const Color bg = Color(0xFFF5F6F8);
+  static const Color surface = Color(0xFFFFFFFF);
+  static const Color surfaceAlt = Color(0xFFF0F3F6);
+  static const Color stroke = Color(0xFFE7EBF0);
+  static const Color primary = Color(0xFF00A874);
+  static const Color primaryDeep = Color(0xFF00734F);
+  static const Color tint = Color(0xFFE6F6F0);
+  static const Color blue = Color(0xFF2E7CF6);
+  static const Color violet = Color(0xFF7A5AF8);
+  static const Color amber = Color(0xFFB26B00);
+  static const Color danger = Color(0xFFD92D20);
+  static const Color text = Color(0xFF14161A);
+  static const Color muted = Color(0xFF6B7280);
 
   static const String font = 'ElMessiri';
 
+  /// تدرّج البراند — بيستخدم في البانر والأزرار والكارت المميز.
   static const LinearGradient hero = LinearGradient(
     begin: Alignment.topLeft,
     end: Alignment.bottomRight,
-    colors: [Color(0xFF0B6B57), Color(0xFF10305F), Color(0xFF111A33)],
-    stops: [0.0, 0.55, 1.0],
+    colors: [Color(0xFF00B981), Color(0xFF00875E)],
   );
 
   static const LinearGradient green = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: [Color(0xFF00E39B), Color(0xFF00B98A)],
+    colors: [Color(0xFF00B981), Color(0xFF00A874)],
   );
 
   static const LinearGradient blueGrad = LinearGradient(
     begin: Alignment.centerLeft,
     end: Alignment.centerRight,
-    colors: [Color(0xFF4C8DFF), Color(0xFF7B6BFF)],
+    colors: [Color(0xFF2E7CF6), Color(0xFF5B8DEF)],
   );
+
+  /// ظل الكروت — ناعم ومنخفض، زي كروت التطبيقات البنكية.
+  static const List<BoxShadow> shadow = [
+    BoxShadow(color: Color(0x0D101828), blurRadius: 18, offset: Offset(0, 6)),
+  ];
+
+  static const List<BoxShadow> shadowStrong = [
+    BoxShadow(color: Color(0x14101828), blurRadius: 24, offset: Offset(0, 10)),
+  ];
 }
 
 ThemeData buildTheme() {
-  final base = ThemeData.dark(useMaterial3: true);
+  final base = ThemeData.light(useMaterial3: true);
   final textTheme = base.textTheme
       .apply(fontFamily: Nf.font, bodyColor: Nf.text, displayColor: Nf.text)
       .copyWith(
@@ -70,10 +80,10 @@ ThemeData buildTheme() {
   return base.copyWith(
     scaffoldBackgroundColor: Nf.bg,
     canvasColor: Nf.bg,
-    colorScheme: const ColorScheme.dark(
+    colorScheme: const ColorScheme.light(
       primary: Nf.primary,
-      onPrimary: Color(0xFF03251B),
-      secondary: Nf.blue,
+      onPrimary: Colors.white,
+      secondary: Nf.primaryDeep,
       onSecondary: Colors.white,
       surface: Nf.surface,
       onSurface: Nf.text,
@@ -81,7 +91,11 @@ ThemeData buildTheme() {
       onError: Colors.white,
     ),
     textTheme: textTheme,
-    dividerTheme: const DividerThemeData(color: Nf.stroke, thickness: 1, space: 1),
+    dividerTheme: const DividerThemeData(
+      color: Nf.stroke,
+      thickness: 1,
+      space: 1,
+    ),
     appBarTheme: const AppBarTheme(
       backgroundColor: Nf.bg,
       surfaceTintColor: Colors.transparent,
@@ -96,8 +110,8 @@ ThemeData buildTheme() {
       iconTheme: IconThemeData(color: Nf.text),
     ),
     snackBarTheme: const SnackBarThemeData(
-      backgroundColor: Nf.surfaceAlt,
-      contentTextStyle: TextStyle(fontFamily: Nf.font, color: Nf.text),
+      backgroundColor: Nf.text,
+      contentTextStyle: TextStyle(fontFamily: Nf.font, color: Colors.white),
       behavior: SnackBarBehavior.floating,
     ),
     bottomSheetTheme: const BottomSheetThemeData(
@@ -109,19 +123,19 @@ ThemeData buildTheme() {
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
-      fillColor: Nf.surfaceAlt,
+      fillColor: Nf.surface,
       hintStyle: const TextStyle(fontFamily: Nf.font, color: Nf.muted),
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
       border: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
-        borderSide: BorderSide.none,
+        borderRadius: BorderRadius.circular(14),
+        borderSide: const BorderSide(color: Nf.stroke),
       ),
       enabledBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         borderSide: const BorderSide(color: Nf.stroke),
       ),
       focusedBorder: OutlineInputBorder(
-        borderRadius: BorderRadius.circular(16),
+        borderRadius: BorderRadius.circular(14),
         borderSide: const BorderSide(color: Nf.primary, width: 1.4),
       ),
     ),
@@ -136,6 +150,15 @@ ThemeData buildTheme() {
       ),
     ),
     progressIndicatorTheme: const ProgressIndicatorThemeData(color: Nf.primary),
+    switchTheme: SwitchThemeData(
+      thumbColor: const WidgetStatePropertyAll(Colors.white),
+      trackColor: WidgetStateProperty.resolveWith(
+        (states) => states.contains(WidgetState.selected)
+            ? Nf.primary
+            : const Color(0xFFD3D8E0),
+      ),
+      trackOutlineColor: const WidgetStatePropertyAll(Colors.transparent),
+    ),
   );
 }
 
@@ -166,13 +189,14 @@ const List<String> kArabicWeekdays = [
 
 String two(int v) => v < 10 ? '0$v' : '$v';
 
-String fmtDate(DateTime d) => '${d.day} ${kArabicMonths[d.month - 1]} ${d.year}';
+String fmtDate(DateTime d) =>
+    '${d.day} ${kArabicMonths[d.month - 1]} ${d.year}';
 
 String fmtShortDate(DateTime d) => '${d.day} ${kArabicMonths[d.month - 1]}';
 
 String fmtTime(DateTime d) => '${two(d.hour)}:${two(d.minute)}';
 
-/// 12345.6 -> "12,345.60" (أرقام غربية زي ما طلب).
+/// ١٢٣٤٥.٦ -> "12,345.60" (أرقام غربية زي ما طلب).
 String money(num value, {int decimals = 2}) {
   final negative = value < 0;
   final v = value.abs();
@@ -185,7 +209,9 @@ String money(num value, {int decimals = 2}) {
     buf.write(intPart[i]);
     if (fromEnd > 1 && fromEnd % 3 == 1) buf.write(',');
   }
-  final out = parts.length > 1 ? '${buf.toString()}.${parts[1]}' : buf.toString();
+  final out = parts.length > 1
+      ? '${buf.toString()}.${parts[1]}'
+      : buf.toString();
   return negative ? '-$out' : out;
 }
 

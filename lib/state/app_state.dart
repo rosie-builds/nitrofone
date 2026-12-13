@@ -6,7 +6,8 @@ import '../models.dart';
 
 /// حالة التطبيق المشتركة بين الشاشات.
 class AppState extends ChangeNotifier {
-  AppState({NitroRepository? repository}) : _repo = repository ?? DemoRepository();
+  AppState({NitroRepository? repository})
+    : _repo = repository ?? DemoRepository();
 
   NitroRepository _repo;
 
@@ -54,7 +55,9 @@ class AppState extends ChangeNotifier {
       _repo = await SqliteRepository.open();
       await _loadAll();
     } catch (error, stack) {
-      debugPrint('SQLite unavailable, falling back to demo data: $error\n$stack');
+      debugPrint(
+        'SQLite unavailable, falling back to demo data: $error\n$stack',
+      );
       _repo = DemoRepository();
       await _loadAll();
     }

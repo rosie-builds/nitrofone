@@ -59,16 +59,13 @@ class _SplashScreenState extends State<SplashScreen>
   Widget build(BuildContext context) {
     return Scaffold(
       body: DecoratedBox(
-        decoration: const BoxDecoration(
-          gradient: RadialGradient(
-            center: Alignment(0.4, -0.5),
-            radius: 1.2,
-            colors: [Color(0xFF0E3B34), Nf.bg],
-          ),
-        ),
+        decoration: const BoxDecoration(gradient: Nf.hero),
         child: Center(
           child: ScaleTransition(
-            scale: CurvedAnimation(parent: _controller, curve: Curves.easeOutBack),
+            scale: CurvedAnimation(
+              parent: _controller,
+              curve: Curves.easeOutBack,
+            ),
             child: FadeTransition(
               opacity: _controller,
               child: const Column(
@@ -93,7 +90,7 @@ class _SplashScreenState extends State<SplashScreen>
                     style: TextStyle(
                       fontFamily: Nf.font,
                       fontSize: 15,
-                      color: Nf.primary,
+                      color: Colors.white,
                       fontWeight: FontWeight.w600,
                     ),
                   ),
@@ -119,13 +116,13 @@ class BrandMark extends StatelessWidget {
       width: size,
       height: size,
       decoration: BoxDecoration(
-        gradient: Nf.green,
+        color: Colors.white,
         borderRadius: BorderRadius.circular(radius ?? size * 0.3),
         boxShadow: [
           BoxShadow(
-            color: Nf.primary.withValues(alpha: 0.35),
-            blurRadius: size * 0.35,
-            offset: Offset(0, size * 0.1),
+            color: Colors.black.withValues(alpha: 0.12),
+            blurRadius: size * 0.3,
+            offset: Offset(0, size * 0.08),
           ),
         ],
       ),
@@ -136,7 +133,7 @@ class BrandMark extends StatelessWidget {
             fontFamily: Nf.font,
             fontSize: size * 0.52,
             fontWeight: FontWeight.w700,
-            color: const Color(0xFF04231A),
+            color: Nf.primaryDeep,
             height: 1,
           ),
         ),

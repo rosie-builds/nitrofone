@@ -36,32 +36,31 @@ class Subscriber {
   final String plan;
 
   Subscriber copyWith({double? balance, int? points}) => Subscriber(
-        name: name,
-        msisdn: msisdn,
-        balance: balance ?? this.balance,
-        validUntil: validUntil,
-        points: points ?? this.points,
-        plan: plan,
-      );
+    name: name,
+    msisdn: msisdn,
+    balance: balance ?? this.balance,
+    validUntil: validUntil,
+    points: points ?? this.points,
+    plan: plan,
+  );
 
   Map<String, Object?> toMap() => {
-        'name': name,
-        'msisdn': msisdn,
-        'balance': balance,
-        'valid_until': validUntil.millisecondsSinceEpoch,
-        'points': points,
-        'plan': plan,
-      };
+    'name': name,
+    'msisdn': msisdn,
+    'balance': balance,
+    'valid_until': validUntil.millisecondsSinceEpoch,
+    'points': points,
+    'plan': plan,
+  };
 
   static Subscriber fromMap(Map<String, Object?> m) => Subscriber(
-        name: m['name'] as String,
-        msisdn: m['msisdn'] as String,
-        balance: (m['balance'] as num).toDouble(),
-        validUntil:
-            DateTime.fromMillisecondsSinceEpoch(m['valid_until'] as int),
-        points: m['points'] as int,
-        plan: m['plan'] as String,
-      );
+    name: m['name'] as String,
+    msisdn: m['msisdn'] as String,
+    balance: (m['balance'] as num).toDouble(),
+    validUntil: DateTime.fromMillisecondsSinceEpoch(m['valid_until'] as int),
+    points: m['points'] as int,
+    plan: m['plan'] as String,
+  );
 }
 
 class Bundle {
@@ -90,33 +89,33 @@ class Bundle {
   final String? badge;
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'name': name,
-        'subtitle': subtitle,
-        'category': category.name,
-        'price': price,
-        'days': days,
-        'data_mb': dataMb,
-        'minutes': minutes,
-        'sms': sms,
-        'badge': badge,
-      };
+    'id': id,
+    'name': name,
+    'subtitle': subtitle,
+    'category': category.name,
+    'price': price,
+    'days': days,
+    'data_mb': dataMb,
+    'minutes': minutes,
+    'sms': sms,
+    'badge': badge,
+  };
 
   static Bundle fromMap(Map<String, Object?> m) => Bundle(
-        id: m['id'] as String,
-        name: m['name'] as String,
-        subtitle: m['subtitle'] as String,
-        category: BundleCategory.values.firstWhere(
-          (c) => c.name == m['category'],
-          orElse: () => BundleCategory.mix,
-        ),
-        price: (m['price'] as num).toDouble(),
-        days: m['days'] as int,
-        dataMb: m['data_mb'] as int,
-        minutes: m['minutes'] as int,
-        sms: m['sms'] as int,
-        badge: m['badge'] as String?,
-      );
+    id: m['id'] as String,
+    name: m['name'] as String,
+    subtitle: m['subtitle'] as String,
+    category: BundleCategory.values.firstWhere(
+      (c) => c.name == m['category'],
+      orElse: () => BundleCategory.mix,
+    ),
+    price: (m['price'] as num).toDouble(),
+    days: m['days'] as int,
+    dataMb: m['data_mb'] as int,
+    minutes: m['minutes'] as int,
+    sms: m['sms'] as int,
+    badge: m['badge'] as String?,
+  );
 }
 
 /// وحدة مستهلكة داخل باقة نشطة (ميجا / دقيقة / رسالة).
@@ -139,20 +138,20 @@ class Quota {
   double get progress => total <= 0 ? 0 : (remaining / total).clamp(0.0, 1.0);
 
   Map<String, Object?> toMap() => {
-        'key': key,
-        'label': label,
-        'unit': unit,
-        'total': total,
-        'remaining': remaining,
-      };
+    'key': key,
+    'label': label,
+    'unit': unit,
+    'total': total,
+    'remaining': remaining,
+  };
 
   static Quota fromMap(Map<String, Object?> m) => Quota(
-        key: m['key'] as String,
-        label: m['label'] as String,
-        unit: m['unit'] as String,
-        total: (m['total'] as num).toDouble(),
-        remaining: (m['remaining'] as num).toDouble(),
-      );
+    key: m['key'] as String,
+    label: m['label'] as String,
+    unit: m['unit'] as String,
+    total: (m['total'] as num).toDouble(),
+    remaining: (m['remaining'] as num).toDouble(),
+  );
 }
 
 class ActiveBundle {
@@ -169,24 +168,22 @@ class ActiveBundle {
   final List<Quota> quotas;
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'name': name,
-        'expires_at': expiresAt.millisecondsSinceEpoch,
-        'quotas': quotasJson,
-      };
+    'id': id,
+    'name': name,
+    'expires_at': expiresAt.millisecondsSinceEpoch,
+    'quotas': quotasJson,
+  };
 
   String get quotasJson => quotas
-      .map((q) =>
-          '${q.key}|${q.label}|${q.unit}|${q.total}|${q.remaining}')
+      .map((q) => '${q.key}|${q.label}|${q.unit}|${q.total}|${q.remaining}')
       .join(';');
 
   static ActiveBundle fromMap(Map<String, Object?> m) => ActiveBundle(
-        id: m['id'] as String,
-        name: m['name'] as String,
-        expiresAt:
-            DateTime.fromMillisecondsSinceEpoch(m['expires_at'] as int),
-        quotas: parseQuotas(m['quotas'] as String),
-      );
+    id: m['id'] as String,
+    name: m['name'] as String,
+    expiresAt: DateTime.fromMillisecondsSinceEpoch(m['expires_at'] as int),
+    quotas: parseQuotas(m['quotas'] as String),
+  );
 
   static List<Quota> parseQuotas(String raw) {
     if (raw.isEmpty) return const [];
@@ -217,18 +214,18 @@ class UsageDay {
   final int sms;
 
   Map<String, Object?> toMap() => {
-        'day': day.millisecondsSinceEpoch,
-        'data_mb': dataMb,
-        'minutes': minutes,
-        'sms': sms,
-      };
+    'day': day.millisecondsSinceEpoch,
+    'data_mb': dataMb,
+    'minutes': minutes,
+    'sms': sms,
+  };
 
   static UsageDay fromMap(Map<String, Object?> m) => UsageDay(
-        day: DateTime.fromMillisecondsSinceEpoch(m['day'] as int),
-        dataMb: (m['data_mb'] as num).toDouble(),
-        minutes: m['minutes'] as int,
-        sms: m['sms'] as int,
-      );
+    day: DateTime.fromMillisecondsSinceEpoch(m['day'] as int),
+    dataMb: (m['data_mb'] as num).toDouble(),
+    minutes: m['minutes'] as int,
+    sms: m['sms'] as int,
+  );
 }
 
 class AppUsage {
@@ -238,14 +235,13 @@ class AppUsage {
   final double mb;
   final int tint;
 
-  Map<String, Object?> toMap() =>
-      {'name': name, 'mb': mb, 'tint': tint};
+  Map<String, Object?> toMap() => {'name': name, 'mb': mb, 'tint': tint};
 
   static AppUsage fromMap(Map<String, Object?> m) => AppUsage(
-        name: m['name'] as String,
-        mb: (m['mb'] as num).toDouble(),
-        tint: m['tint'] as int,
-      );
+    name: m['name'] as String,
+    mb: (m['mb'] as num).toDouble(),
+    tint: m['tint'] as int,
+  );
 }
 
 enum TxType { topup, transferOut, transferIn, bundle, bill, offer, refund }
@@ -294,25 +290,25 @@ class Transaction {
   final TxType type;
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'title': title,
-        'subtitle': subtitle,
-        'amount': amount,
-        'date': date.millisecondsSinceEpoch,
-        'type': type.name,
-      };
+    'id': id,
+    'title': title,
+    'subtitle': subtitle,
+    'amount': amount,
+    'date': date.millisecondsSinceEpoch,
+    'type': type.name,
+  };
 
   static Transaction fromMap(Map<String, Object?> m) => Transaction(
-        id: m['id'] as String,
-        title: m['title'] as String,
-        subtitle: m['subtitle'] as String,
-        amount: (m['amount'] as num).toDouble(),
-        date: DateTime.fromMillisecondsSinceEpoch(m['date'] as int),
-        type: TxType.values.firstWhere(
-          (t) => t.name == m['type'],
-          orElse: () => TxType.bundle,
-        ),
-      );
+    id: m['id'] as String,
+    title: m['title'] as String,
+    subtitle: m['subtitle'] as String,
+    amount: (m['amount'] as num).toDouble(),
+    date: DateTime.fromMillisecondsSinceEpoch(m['date'] as int),
+    type: TxType.values.firstWhere(
+      (t) => t.name == m['type'],
+      orElse: () => TxType.bundle,
+    ),
+  );
 }
 
 class Bill {
@@ -333,33 +329,33 @@ class Bill {
   final DateTime? paidAt;
 
   Bill copyWith({bool? paid, DateTime? paidAt}) => Bill(
-        id: id,
-        period: period,
-        amount: amount,
-        dueDate: dueDate,
-        paid: paid ?? this.paid,
-        paidAt: paidAt ?? this.paidAt,
-      );
+    id: id,
+    period: period,
+    amount: amount,
+    dueDate: dueDate,
+    paid: paid ?? this.paid,
+    paidAt: paidAt ?? this.paidAt,
+  );
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'period': period,
-        'amount': amount,
-        'due_date': dueDate.millisecondsSinceEpoch,
-        'paid': paid ? 1 : 0,
-        'paid_at': paidAt?.millisecondsSinceEpoch,
-      };
+    'id': id,
+    'period': period,
+    'amount': amount,
+    'due_date': dueDate.millisecondsSinceEpoch,
+    'paid': paid ? 1 : 0,
+    'paid_at': paidAt?.millisecondsSinceEpoch,
+  };
 
   static Bill fromMap(Map<String, Object?> m) => Bill(
-        id: m['id'] as String,
-        period: m['period'] as String,
-        amount: (m['amount'] as num).toDouble(),
-        dueDate: DateTime.fromMillisecondsSinceEpoch(m['due_date'] as int),
-        paid: (m['paid'] as int) == 1,
-        paidAt: m['paid_at'] == null
-            ? null
-            : DateTime.fromMillisecondsSinceEpoch(m['paid_at'] as int),
-      );
+    id: m['id'] as String,
+    period: m['period'] as String,
+    amount: (m['amount'] as num).toDouble(),
+    dueDate: DateTime.fromMillisecondsSinceEpoch(m['due_date'] as int),
+    paid: (m['paid'] as int) == 1,
+    paidAt: m['paid_at'] == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(m['paid_at'] as int),
+  );
 }
 
 class Offer {
@@ -380,29 +376,29 @@ class Offer {
   final bool redeemed;
 
   Offer copyWith({bool? redeemed}) => Offer(
-        id: id,
-        title: title,
-        subtitle: subtitle,
-        badge: badge,
-        points: points,
-        redeemed: redeemed ?? this.redeemed,
-      );
+    id: id,
+    title: title,
+    subtitle: subtitle,
+    badge: badge,
+    points: points,
+    redeemed: redeemed ?? this.redeemed,
+  );
 
   Map<String, Object?> toMap() => {
-        'id': id,
-        'title': title,
-        'subtitle': subtitle,
-        'badge': badge,
-        'points': points,
-        'redeemed': redeemed ? 1 : 0,
-      };
+    'id': id,
+    'title': title,
+    'subtitle': subtitle,
+    'badge': badge,
+    'points': points,
+    'redeemed': redeemed ? 1 : 0,
+  };
 
   static Offer fromMap(Map<String, Object?> m) => Offer(
-        id: m['id'] as String,
-        title: m['title'] as String,
-        subtitle: m['subtitle'] as String,
-        badge: m['badge'] as String,
-        points: m['points'] as int,
-        redeemed: (m['redeemed'] as int) == 1,
-      );
+    id: m['id'] as String,
+    title: m['title'] as String,
+    subtitle: m['subtitle'] as String,
+    badge: m['badge'] as String,
+    points: m['points'] as int,
+    redeemed: (m['redeemed'] as int) == 1,
+  );
 }

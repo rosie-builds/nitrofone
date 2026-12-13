@@ -43,7 +43,7 @@ class OffersScreen extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  gradient: Nf.blueGrad,
+                  gradient: Nf.hero,
                   borderRadius: BorderRadius.circular(24),
                 ),
                 child: Row(
@@ -55,8 +55,11 @@ class OffersScreen extends StatelessWidget {
                         color: Colors.white.withValues(alpha: 0.18),
                         borderRadius: BorderRadius.circular(14),
                       ),
-                      child: const Icon(Icons.stars_rounded,
-                          color: Colors.white, size: 24),
+                      child: const Icon(
+                        Icons.stars_rounded,
+                        color: Colors.white,
+                        size: 24,
+                      ),
                     ),
                     const SizedBox(width: 14),
                     Column(
@@ -85,7 +88,9 @@ class OffersScreen extends StatelessWidget {
                     const Spacer(),
                     Container(
                       padding: const EdgeInsets.symmetric(
-                          horizontal: 12, vertical: 8),
+                        horizontal: 12,
+                        vertical: 8,
+                      ),
                       decoration: BoxDecoration(
                         color: Colors.white.withValues(alpha: 0.16),
                         borderRadius: BorderRadius.circular(12),
@@ -146,7 +151,8 @@ class _OfferTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final canRedeem = !offer.redeemed && (offer.points == 0 || points >= offer.points);
+    final canRedeem =
+        !offer.redeemed && (offer.points == 0 || points >= offer.points);
     return NfCard(
       padding: const EdgeInsets.all(16),
       child: Row(
@@ -159,8 +165,11 @@ class _OfferTile extends StatelessWidget {
               color: Nf.amber.withValues(alpha: 0.14),
               borderRadius: BorderRadius.circular(14),
             ),
-            child: const Icon(Icons.local_offer_rounded,
-                color: Nf.amber, size: 20),
+            child: const Icon(
+              Icons.local_offer_rounded,
+              color: Nf.amber,
+              size: 20,
+            ),
           ),
           const SizedBox(width: 12),
           Expanded(

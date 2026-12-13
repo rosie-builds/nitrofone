@@ -19,7 +19,9 @@ class LoginScreen extends StatefulWidget {
 }
 
 class _LoginScreenState extends State<LoginScreen> {
-  final TextEditingController _phone = TextEditingController(text: '1012345678');
+  final TextEditingController _phone = TextEditingController(
+    text: '1012345678',
+  );
   final TextEditingController _otp = TextEditingController();
   bool _otpStep = false;
   bool _busy = false;
@@ -72,7 +74,10 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               const SizedBox(height: 12),
-              const Align(alignment: Alignment.centerRight, child: BrandMark(size: 64)),
+              const Align(
+                alignment: Alignment.centerRight,
+                child: BrandMark(size: 64),
+              ),
               const SizedBox(height: 28),
               Text(
                 _otpStep ? 'كود التحقق' : 'أهلاً بيك في نيتروفون',
@@ -117,7 +122,10 @@ class _LoginScreenState extends State<LoginScreen> {
                   decoration: const InputDecoration(
                     hintText: '1012345678',
                     prefixIcon: Padding(
-                      padding: EdgeInsets.symmetric(horizontal: 14, vertical: 15),
+                      padding: EdgeInsets.symmetric(
+                        horizontal: 14,
+                        vertical: 15,
+                      ),
                       child: Text(
                         '+20',
                         style: TextStyle(
@@ -128,7 +136,10 @@ class _LoginScreenState extends State<LoginScreen> {
                         ),
                       ),
                     ),
-                    prefixIconConstraints: BoxConstraints(minWidth: 0, minHeight: 0),
+                    prefixIconConstraints: BoxConstraints(
+                      minWidth: 0,
+                      minHeight: 0,
+                    ),
                   ),
                 ),
                 const SizedBox(height: 26),
@@ -197,7 +208,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 color: Nf.surface.withValues(alpha: 0.6),
                 child: Row(
                   children: [
-                    const Icon(Icons.shield_outlined, color: Nf.primary, size: 20),
+                    const Icon(
+                      Icons.shield_outlined,
+                      color: Nf.primary,
+                      size: 20,
+                    ),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(

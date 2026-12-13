@@ -16,7 +16,12 @@ class TopUpScreen extends StatefulWidget {
 
 class _TopUpScreenState extends State<TopUpScreen> {
   static const _amounts = [25, 50, 100, 200, 500];
-  static const _methods = ['محفظة نيترو', 'فودافون كاش', 'كارت بنكي', 'كود شحن'];
+  static const _methods = [
+    'محفظة نيترو',
+    'فودافون كاش',
+    'كارت بنكي',
+    'كود شحن',
+  ];
 
   double _amount = 100;
   String _method = _methods.first;
@@ -74,8 +79,11 @@ class _TopUpScreenState extends State<TopUpScreen> {
             color: Nf.surfaceAlt,
             child: Row(
               children: [
-                const Icon(Icons.account_balance_wallet_rounded,
-                    color: Nf.primary, size: 20),
+                const Icon(
+                  Icons.account_balance_wallet_rounded,
+                  color: Nf.primary,
+                  size: 20,
+                ),
                 const SizedBox(width: 10),
                 const Text(
                   'رصيدك الحالي',
@@ -327,10 +335,7 @@ class _SuccessSheet extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 24),
-          NfButton(
-            label: 'تمام',
-            onTap: () => Navigator.of(context).pop(),
-          ),
+          NfButton(label: 'تمام', onTap: () => Navigator.of(context).pop()),
         ],
       ),
     );

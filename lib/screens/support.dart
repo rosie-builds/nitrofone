@@ -12,19 +12,19 @@ class SupportScreen extends StatelessWidget {
   static const _faq = [
     (
       'إزاي أحول رصيد لخط تاني؟',
-      'من الرئيسية اختار "تحويل"، اكتب رقم المستلم والمبلغ، وأكد. التحويل بيتم فورًا داخل شبكة نيتروفون.'
+      'من الرئيسية اختار "تحويل"، اكتب رقم المستلم والمبلغ، وأكد. التحويل بيتم فورًا داخل شبكة نيتروفون.',
     ),
     (
       'ليه الباقة مش بتتفعل بعد الاشتراك؟',
-      'لو رصيدك كافي، الباقة بتتفعل فورًا وبتظهر في "باقاتك النشطة". لو الرصيد مش كافي هتلاقي رسالة توضح كده.'
+      'لو رصيدك كافي، الباقة بتتفعل فورًا وبتظهر في "باقاتك النشطة". لو الرصيد مش كافي هتلاقي رسالة توضح كده.',
     ),
     (
       'أقدر أشتري باقة وأنا بره مصر؟',
-      'أيوه، التطبيق شغال على الواي فاي بره مصر. الاستهلاك بيتحسب على الباقة نفسها مش على التجوال.'
+      'أيوه، التطبيق شغال على الواي فاي بره مصر. الاستهلاك بيتحسب على الباقة نفسها مش على التجوال.',
     ),
     (
       'إزاي أعرف استهلاكي اليومي؟',
-      'تبويب "الاستهلاك" فيه رسم بياني لآخر 7 أيام وتفصيل حسب كل تطبيق.'
+      'تبويب "الاستهلاك" فيه رسم بياني لآخر 7 أيام وتفصيل حسب كل تطبيق.',
     ),
   ];
 
@@ -52,7 +52,8 @@ class SupportScreen extends StatelessWidget {
               _ContactCard(
                 icon: Icons.chat_bubble_outline_rounded,
                 label: 'محادثة فورية',
-                onTap: () => showNfSnack(context, 'جاري توصيلك بأحد ممثلي الخدمة…'),
+                onTap: () =>
+                    showNfSnack(context, 'جاري توصيلك بأحد ممثلي الخدمة…'),
               ),
             ],
           ),
@@ -78,10 +79,11 @@ class SupportScreen extends StatelessWidget {
                     child: ExpansionTile(
                       iconColor: Nf.primary,
                       collapsedIconColor: Nf.muted,
-                      tilePadding:
-                          const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
-                      childrenPadding:
-                          const EdgeInsets.fromLTRB(16, 0, 16, 16),
+                      tilePadding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 4,
+                      ),
+                      childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
                       title: Text(
                         item.$1,
                         style: const TextStyle(

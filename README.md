@@ -13,21 +13,31 @@ Flutter · Android · واجهة عربية RTL · قاعدة بيانات مح�
 | --- | --- | --- |
 | <img src="docs/screenshots/03_home.png" width="240"> | <img src="docs/screenshots/04_bundles.png" width="240"> | <img src="docs/screenshots/05_usage.png" width="240"> |
 
-| العروض | حسابي | شحن الرصيد |
+| الفواتير | حسابي | العروض |
 | --- | --- | --- |
-| <img src="docs/screenshots/06_offers.png" width="240"> | <img src="docs/screenshots/07_profile.png" width="240"> | <img src="docs/screenshots/08_topup.png" width="240"> |
+| <img src="docs/screenshots/10_bills.png" width="240"> | <img src="docs/screenshots/07_profile.png" width="240"> | <img src="docs/screenshots/06_offers.png" width="240"> |
 
-| تحويل رصيد | الفواتير | خدمة العملاء |
+| شحن الرصيد | تحويل رصيد | خدمة العملاء |
 | --- | --- | --- |
-| <img src="docs/screenshots/09_transfer.png" width="240"> | <img src="docs/screenshots/10_bills.png" width="240"> | <img src="docs/screenshots/11_support.png" width="240"> |
+| <img src="docs/screenshots/08_topup.png" width="240"> | <img src="docs/screenshots/09_transfer.png" width="240"> | <img src="docs/screenshots/11_support.png" width="240"> |
 
 | الشاشة الافتتاحية | تسجيل الدخول | الشل والتبويبات |
 | --- | --- | --- |
 | <img src="docs/screenshots/01_splash.png" width="240"> | <img src="docs/screenshots/02_login.png" width="240"> | <img src="docs/screenshots/03b_shell.png" width="240"> |
 
+## الشكل
+
+كانفس فاتح، أكسنت أخضر واحد، وكروت بيضاء بظل ناعم. الرئيسية بترتيب شاشات المشغّلين:
+
+- شريط علوي بالبراند والبحث والإشعارات، وتحته سطر الرصيد وصلاحيته.
+- بانر برومو بعرض الشاشة (باقات وعروض) مع نقط الكاروسيل.
+- شريط إجراء كامل العرض للشحن السريع.
+- كارت الباقة النشطة بكاروسيل نقط وحلقات الكوتة (إنترنت / دقايق / رسايل).
+- شبكة مربعات: باقات، الفاتورة، تحويل، شحن الرصيد، المحفظة، ومربع عروض.
+- شريط سفلي بأربع وجهات وزر شحن بارز في النص.
+
 ## إيه اللي جوه التطبيق
 
-- **الرئيسية:** الرصيد وصلاحيته ونقاط نيترو، اختصارات شحن/تحويل/فاتورة/باقات، باقاتك النشطة بحلقات استهلاك، عروض، آخر العمليات.
 - **الباقات:** 10 باقات في 4 تصنيفات (إنترنت، دقايق، ميكس، سوشيال) بفلترة فورية، وشيت تأكيد قبل الاشتراك، والاشتراك بيخصم من الرصيد ويسجّل العملية.
 - **الاستهلاك:** تبديل بين الإنترنت والدقايق والرسايل، المتبقي من كل باقة، رسم بياني لآخر 7 أيام (مرسوم بـ CustomPainter بدون مكتبات)، والاستهلاك حسب التطبيق.
 - **شحن الرصيد:** مبالغ سريعة أو مبلغ مخصص، 4 طرق دفع، وشاشة نجاح.
@@ -54,14 +64,14 @@ flutter build apk --release --split-per-abi
 ```
 lib/
   main.dart                    نقطة البداية + MaterialApp عربي RTL
-  theme.dart                   هوية نيتروفون (ألوان، خط El Messiri، تنسيق أرقام وتواريخ)
+  theme.dart                   هوية نيتروفون (ألوان، ظلال، خط El Messiri، تنسيق أرقام وتواريخ)
   models.dart                  المشترك، الباقة، الكوتة، الاستهلاك، العملية، الفاتورة، العرض
   data/repository.dart         العقد + بيانات تجريبية (DemoRepository)
   data/sqlite_repository.dart  تنفيذ SQLite كامل (schema + seed + كل العمليات)
   state/app_state.dart         ChangeNotifier بيوصل البيانات لكل الشاشات
   screens/                     splash, login, shell, home, bundles, usage, offers,
                                profile, topup, transfer, bills, support
-  widgets/common.dart          كروت، حلقات، رسم بياني، أزرار، شرائح
+  widgets/common.dart          كروت، حلقات، رسم بياني، أزرار، سويتش، شرائح
 test/
   repository_test.dart         7 اختبارات على طبقة البيانات
   widget_test.dart             11 اختبار واجهة (اشتراك، شحن، تحويل، سداد، فلترة…)
@@ -72,4 +82,4 @@ test/
 
 - التطبيق واجهة كاملة ببيانات محلية؛ مفيش سيرفر ولا اتصال بشبكة حقيقية. لو ربطته بـ API حقيقي، البديل الوحيد المطلوب هو تنفيذ `NitroRepository` جديد (زي `SqliteRepository`) وتمريره لـ `AppState`.
 - الخط El Messiri مضمّن في `assets/fonts` (SIL OFL).
-- الهوية بصرية خاصة بنيتروفون (أخضر نيترو + كحلي غامق) ومش مقلدة لأي مشغّل تاني.
+- الترتيب البصري متبع لشاشات المشغّلين زي ما العميل طلب، لكن الهوية واللوجو والأيقونات والرسومات كلها خاصة بنيتروفون.
